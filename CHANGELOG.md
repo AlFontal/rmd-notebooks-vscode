@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.1
+
+- avoid blank PNG outputs below non-plotting R chunks on Windows by using Cairo when available (#41, thanks @Am1noas)
+- add a plot-capture smoke test and run it on Windows in CI
+
 ## 0.7.0
 
 - save `.Rmd` and `.qmd` notebooks without rewriting untouched source: blank lines between blocks, the final newline, CRLF line endings, and blank lines inside chunk bodies and front matter are preserved instead of growing or being dropped on every save (#33)
