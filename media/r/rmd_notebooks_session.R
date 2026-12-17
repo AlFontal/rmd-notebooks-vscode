@@ -472,7 +472,13 @@ rmd_notebooks_execute <- function(code, working_directory, artifact_directory, p
 
   sink(stdout_connection)
   sink(stderr_connection, type = "message")
-  grDevices::png(filename = plot_pattern, width = plot_width_px, height = plot_height_px, res = dpi)
+  # The Windows bitmap device writes a blank PNG on close even if nothing
+  # was drawn. Cairo only writes actual pages, including hookless grid output.
+  png_args <- list(filename = plot_pattern, width = plot_width_px, height = plot_height_px, res = dpi)
+  if (.Platform$OS.type == "windows" && capabilities("cairo")) {
+    png_args$type <- "cairo"
+  }
+  do.call(grDevices::png, png_args)
   plot_device <- grDevices::dev.cur()
 
   # Every new page on the chunk's device records a placeholder at the current
